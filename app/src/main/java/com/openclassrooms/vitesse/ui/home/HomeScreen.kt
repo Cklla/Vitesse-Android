@@ -56,7 +56,7 @@ fun HomeScreen(
     // On s'abonne au StateFlow du ViewModel (Compose se redessine à chaque changement)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // État local à l'écran uniquement (pas besoin de le mettre dans le ViewModel)
+    // État local à l'écran uniquement
     var searchVisible by remember { mutableStateOf(false) }
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
@@ -97,7 +97,6 @@ fun HomeScreen(
                     text = { Text("Favoris") }
                 )
             }
-
             // On choisit quoi afficher selon l'état
             val candidatesAAfficher = if (selectedTabIndex == 0) {
                 uiState.allCandidates
@@ -195,7 +194,7 @@ private fun CandidateItem(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Placeholder pour la photo (on l'améliorera à la phase 6)
+            // Placeholder pour la photo
             Surface(
                 modifier = Modifier.size(48.dp),
                 shape = MaterialTheme.shapes.medium,
