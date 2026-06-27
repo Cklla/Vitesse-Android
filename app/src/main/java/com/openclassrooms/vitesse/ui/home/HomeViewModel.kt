@@ -35,6 +35,10 @@ class HomeViewModel @Inject constructor(
     // uiState est public en lecture seule : l'écran ne peut qu'observer
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
+    // Listes brutes conservées pour pouvoir réappliquer le filtre depuis le début
+    private var rawAllCandidates: List<Candidate> = emptyList()
+    private var rawFavoriteCandidates: List<Candidate> = emptyList()
+
     init {
         // Dès que le ViewModel est créé, on charge les candidats
         loadCandidates()
@@ -49,6 +53,9 @@ class HomeViewModel @Inject constructor(
             ) { all, favorites ->
                 Pair(all, favorites)
             }.collect { (all, favorites) ->
+                // On sauvegarde les listes originales
+                rawAllCandidates = all
+                rawFavoriteCandidates = favorites
                 _uiState.update { currentState ->
                     currentState.copy(
                         isLoading = false,
@@ -65,8 +72,9 @@ class HomeViewModel @Inject constructor(
         _uiState.update { currentState ->
             currentState.copy(
                 searchQuery = query,
-                allCandidates = filterCandidats(currentState.allCandidates, query),
-                favoriteCandidates = filterCandidats(currentState.favoriteCandidates, query)
+                // On filtre depuis les listes originales, pas depuis l'état actuel
+                allCandidates = filterCandidats(rawAllCandidates, query),
+                favoriteCandidates = filterCandidats(rawFavoriteCandidates, query)
             )
         }
     }
