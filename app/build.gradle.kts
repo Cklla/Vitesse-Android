@@ -75,6 +75,9 @@ dependencies {
     implementation(libs.retrofit.moshi)
     implementation(libs.moshi.kotlin)
 
+    // Coil
+    implementation(libs.coil.compose)
+
     // Coroutines
     implementation(libs.coroutines.android)
 
