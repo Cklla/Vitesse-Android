@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-// Regex simple : quelque chose@quelque chose.quelque chose
+// Regex simple : jean.dupont@exemple.com
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
 // Représente l'état du formulaire d'ajout/modification d'un candidat
@@ -78,7 +78,7 @@ class AddEditViewModel @Inject constructor(
         val isFirstNameValid = currentState.firstName.isNotBlank()
         val isLastNameValid = currentState.lastName.isNotBlank()
 
-        // Validation du format email, on utilise un pattern déjà fournis par Android
+        // Validation du format email
         val isEmailValid = currentState.email.isBlank() || EMAIL_REGEX.matches(currentState.email)
 
         if (!isFirstNameValid || !isLastNameValid || !isEmailValid) {
