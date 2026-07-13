@@ -8,12 +8,16 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 // Regex simple : jean.dupont@exemple.com
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+
+// Id du candidat en cours de modification, null tant qu'on est mode ajout
+private var editingCandidateId: Long? = null
 
 // Représente l'état du formulaire d'ajout/modification d'un candidat
 data class AddEditUiState(
@@ -25,6 +29,7 @@ data class AddEditUiState(
     val salaryExpectation: String = "", // String pour l'instant, plus simple à taper dans un TextField
     val notes: String = "",
     val photoUri: String? = null,
+    val isFavorite: Boolean = false, // Conserve le statut favori pendant l'édition
     val firstNameError: Boolean = false, // true si le champ prénom est laissé vide
     val lastNameError: Boolean = false,
     val emailError: Boolean = false, // true si le format de l'email est invalide
@@ -92,6 +97,7 @@ class AddEditViewModel @Inject constructor(
 
         viewModelScope.launch {
             val candidate = Candidate(
+                id = editingCandidateId ?: 0,
                 firstName = currentState.firstName,
                 lastName = currentState.lastName,
                 phone = currentState.phone.ifBlank { null },
@@ -99,10 +105,36 @@ class AddEditViewModel @Inject constructor(
                 dateOfBirth = currentState.dateOfBirth,
                 salaryExpectation = currentState.salaryExpectation.toIntOrNull(),
                 notes = currentState.notes.ifBlank { null },
-                photoUri = currentState.photoUri?.ifBlank { null }
+                photoUri = currentState.photoUri?.ifBlank { null },
+                isFavorite = currentState.isFavorite
             )
-            repository.insertCandidate(candidate)
-            _uiState.update { it.copy(isSaved = true) }
+
+            if (editingCandidateId != null) {
+                repository.updateCandidate(candidate)
+            } else {
+                repository.insertCandidate(candidate)
+            }
+                _uiState.update { it.copy(isSaved = true) }
+            }
+        }
+
+    fun loadCandidate(id: Long) {
+        editingCandidateId = id
+        viewModelScope.launch {
+            val candidate = repository.getCandidateById(id).first() ?: return@launch
+            _uiState.update {
+                it.copy(
+                    firstName = candidate.firstName,
+                    lastName = candidate.lastName,
+                    phone = candidate.phone ?: "",
+                    email = candidate.email ?: "",
+                    dateOfBirth = candidate.dateOfBirth,
+                    salaryExpectation = candidate.salaryExpectation?.toString() ?: "",
+                    notes = candidate.notes ?: "",
+                    photoUri = candidate.photoUri,
+                    isFavorite = candidate.isFavorite
+                )
+            }
         }
     }
 }

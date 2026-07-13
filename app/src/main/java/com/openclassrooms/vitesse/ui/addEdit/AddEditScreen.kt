@@ -52,11 +52,19 @@ import androidx.compose.material3.TextButton
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditScreen(
+    candidateId: Long? = null,
     onNavigateBack: () -> Unit,
     viewModel: AddEditViewModel = hiltViewModel()
 ) {
     // On s'abonne au state du formulaire
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Si un candidateId est fourni, on est en mode édition : on charge le candidat une seule fois
+    LaunchedEffect(candidateId) {
+        if (candidateId != null) {
+            viewModel.loadCandidate(candidateId)
+        }
+    }
 
     // S'exécute uniquement quand uiState.isSaved change de valeur
     LaunchedEffect(uiState.isSaved) {
@@ -77,7 +85,7 @@ fun AddEditScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Ajouter un candidat") },
+                title = { Text(if (candidateId != null) "Modifier un candidat" else "Ajouter un candidat") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Retour")

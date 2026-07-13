@@ -30,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material.icons.filled.Email
@@ -56,6 +57,7 @@ import androidx.compose.runtime.setValue
 fun DetailScreen(
     candidateId: Long,
     onNavigateBack: () -> Unit,
+    onEditClick: (Long) -> Unit,
     viewModel: DetailViewModel = hiltViewModel()
 ) {
     // On s'abonne au state du ViewModel
@@ -119,6 +121,9 @@ fun DetailScreen(
                     },
 
                     actions = {
+                        IconButton(onClick = { onEditClick(candidate.id)} ) {
+                            Icon(Icons.Default.Edit, contentDescription = "Modifier")
+                        }
                         IconButton(onClick = { viewModel.toggleFavorite() }) {
                             Icon(
                                 imageVector = if (candidate.isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
