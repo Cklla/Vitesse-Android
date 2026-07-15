@@ -177,7 +177,7 @@ fun DetailScreen(
                         IconButton(onClick = {
                             val intent =
                                 Intent(Intent.ACTION_DIAL, Uri.parse("tel:${candidate.phone}"))
-                                context.startActivity(intent)
+                            context.startActivity(intent)
                         }) {
                             Icon(Icons.Default.Call, contentDescription = "Appeler")
                         }
