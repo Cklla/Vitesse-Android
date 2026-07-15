@@ -77,7 +77,9 @@ fun AddEditScreen(
         contract = ActivityResultContracts.PickVisualMedia()
     ) {
         uri ->
-        viewModel.onPhotoUriChanged(uri?.toString())
+        if (uri != null) {
+            viewModel.onPhotoUriChanged(uri.toString())
+        }
     }
 
     var showDatePicker by remember { mutableStateOf(false) }
