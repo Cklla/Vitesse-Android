@@ -16,9 +16,6 @@ import kotlinx.coroutines.launch
 // Regex simple : jean.dupont@exemple.com
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
-// Id du candidat en cours de modification, null tant qu'on est mode ajout
-private var editingCandidateId: Long? = null
-
 // Représente l'état du formulaire d'ajout/modification d'un candidat
 data class AddEditUiState(
     val firstName: String = "",
@@ -43,6 +40,9 @@ class AddEditViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(AddEditUiState())
     val uiState: StateFlow<AddEditUiState> = _uiState.asStateFlow()
+
+    // Id du candidat en cours de modification, null tant qu'on est mode ajout
+    private var editingCandidateId: Long? = null
 
     // Une fonction par champ modifiable : l'écran appelle celle qui correspond à chaque frappe
     fun onFirstNameChanged(value: String) {
