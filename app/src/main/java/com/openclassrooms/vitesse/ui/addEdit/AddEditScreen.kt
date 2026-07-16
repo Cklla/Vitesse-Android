@@ -52,6 +52,8 @@ import androidx.compose.ui.res.stringResource
 import com.openclassrooms.vitesse.R
 import android.content.Intent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.filled.Delete
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -117,32 +119,43 @@ fun AddEditScreen(
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            Surface(
-                modifier = Modifier
-                    .size(120.dp)
-                    .clickable {
-                        photoPickerLauncher.launch(
-                            androidx.activity.result.PickVisualMediaRequest(
-                                ActivityResultContracts.PickVisualMedia.ImageOnly
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clickable {
+                            photoPickerLauncher.launch(
+                                androidx.activity.result.PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly
+                                )
                             )
+                        },
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    if (uiState.photoUri != null) {
+                        // Une photo a déjà été choisie : on l'affiche via Coil
+                        AsyncImage(
+                            model = uiState.photoUri,
+                            contentDescription = stringResource(R.string.add_edit_photo_description),
+                            modifier = Modifier.size(120.dp)
                         )
-                    },
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer
-            ) {
+                    } else {
+                        // Aucune photo : on affiche une icône placeholder
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(120.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.AddAPhoto,
+                                contentDescription = stringResource(R.string.add_edit_add_photo)
+                            )
+                        }
+                    }
+                }
+
                 if (uiState.photoUri != null) {
-                    // Une photo a déjà été choisie : on l'affiche via Coil
-                    AsyncImage(
-                        model = uiState.photoUri,
-                        contentDescription = stringResource(R.string.add_edit_photo_description),
-                        modifier = Modifier.size(120.dp)
-                    )
-                } else {
-                    // Aucune photo : on affiche une icône placeholder, centrée
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(120.dp)) {
+                    IconButton(onClick = { viewModel.onPhotoUriChanged(null) }) {
                         Icon(
-                            imageVector = Icons.Default.AddAPhoto,
-                            contentDescription = stringResource(R.string.add_edit_add_photo)
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.add_edit_delete_photo)
                         )
                     }
                 }

@@ -30,6 +30,7 @@
     <string name="add_edit_salary">Salary expectation (€)</string>
     <string name="add_edit_notes">Notes</string>
     <string name="add_edit_save">Save</string>
+    <string name="add_edit_delete_photo">Delete photo</string>
 
     <string name="detail_delete_title">Delete this candidate?</string>
     <string name="detail_delete_message">This action cannot be undone.</string>
