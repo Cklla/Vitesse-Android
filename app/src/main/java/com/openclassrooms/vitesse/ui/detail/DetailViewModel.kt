@@ -15,7 +15,8 @@ import kotlinx.coroutines.launch
 data class DetailUiState (
     val candidate: Candidate? = null,
     val isLoading: Boolean = true,
-    val isDeleted: Boolean = false // true une fois la suppression effectuée, pour déclencher la navigation retour
+    val isDeleted: Boolean = false, // true une fois la suppression effectuée, pour déclencher la navigation retour
+    val gbpRate: Double? = null // taux de conversion EUR -> GBP, null si pas encore chargé ou erreur réseau
     )
 
 @HiltViewModel
@@ -47,6 +48,13 @@ class DetailViewModel @Inject constructor(
         viewModelScope.launch {
             repository.deleteCandidate(candidate)
             _uiState.update { it.copy(isDeleted = true) }
+        }
+    }
+
+    fun loadGbpRate() {
+        viewModelScope.launch {
+            val rate = repository.getEurToGbpRate()
+            _uiState.update { it.copy(gbpRate = rate) }
         }
     }
 }

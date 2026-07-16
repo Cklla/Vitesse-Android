@@ -66,6 +66,7 @@ fun DetailScreen(
     // Ne s'exécute qu'une fois : candidateId ne change jamais pendant que l'écran est affiché
     LaunchedEffect(candidateId) {
         viewModel.loadCandidate(candidateId)
+        viewModel.loadGbpRate()
     }
 
     // Ne s'exécute qu'une fois quand uiState.isDeleted change de valeur
@@ -213,6 +214,12 @@ fun DetailScreen(
                 // Section "Prétentions salariales"
                 Text(text = "Prétentions salariales", style = MaterialTheme.typography.titleLarge)
                 Text(text = candidate.salaryExpectation?.let { "$it €" } ?: "Non renseigné")
+                val gbpAmount = candidate.salaryExpectation?.let { salary ->
+                    uiState.gbpRate?.let { rate -> salary * rate}
+                }
+                gbpAmount?.let {
+                    Text(text = "≈ %.2f £".format(it))
+                }
 
                 // Section "Notes"
                 Text(text = "Notes", style = MaterialTheme.typography.titleLarge)

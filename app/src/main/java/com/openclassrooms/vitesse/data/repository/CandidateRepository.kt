@@ -2,12 +2,15 @@ package com.openclassrooms.vitesse.data.repository
 
 import com.openclassrooms.vitesse.data.local.database.CandidateDao
 import com.openclassrooms.vitesse.data.local.entity.CandidateEntity
+import com.openclassrooms.vitesse.data.remote.api.CurrencyApiService
 import com.openclassrooms.vitesse.domain.model.Candidate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class CandidateRepository(private val candidateDao: CandidateDao) {
-
+class CandidateRepository(
+    private val candidateDao: CandidateDao,
+    private val currencyApiService: CurrencyApiService
+) {
     // Convertit une CandidateEntity en Candidate (modèle métier)
     private fun CandidateEntity.toCandidate() = Candidate(
         id = id,
@@ -53,4 +56,14 @@ class CandidateRepository(private val candidateDao: CandidateDao) {
 
     suspend fun deleteCandidate(candidate: Candidate) =
         candidateDao.deleteCandidate(candidate.toEntity())
+
+    // Récupère le taux de conversion EUR -> GPB depuis l'API
+    suspend fun getEurToGbpRate(): Double? {
+        return try {
+            val response = currencyApiService.getEurRates()
+            response.rates["GBP"]
+        } catch (e: Exception) {
+            null
+        }
+    }
 }
