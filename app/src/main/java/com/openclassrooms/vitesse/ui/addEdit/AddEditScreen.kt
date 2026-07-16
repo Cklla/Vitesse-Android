@@ -50,6 +50,8 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
 import com.openclassrooms.vitesse.R
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,11 +77,21 @@ fun AddEditScreen(
         }
     }
 
+    val context = LocalContext.current
+
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
-    ) {
-        uri ->
+    ) { uri ->
         if (uri != null) {
+            try {
+                // On demande à Android de garder le droit de lecture après la fermeture de l'app
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                // Certaines URI du PhotoPicker gèrent déjà la persistance et refusent qu'on la redemande, on ignore ce cas précis
+            }
             viewModel.onPhotoUriChanged(uri.toString())
         }
     }

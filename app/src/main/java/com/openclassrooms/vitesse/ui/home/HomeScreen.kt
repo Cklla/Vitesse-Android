@@ -47,6 +47,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openclassrooms.vitesse.domain.model.Candidate
+import coil.compose.AsyncImage
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.layout.ContentScale
 
 // Point d'entrée de l'écran (reçoit les actions de navigation en paramètre)
 @Composable
@@ -197,11 +201,22 @@ private fun CandidateItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Placeholder pour la photo
-            Surface(
-                modifier = Modifier.size(48.dp),
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.primaryContainer
-            ) {}
+            if (candidate.photoUri != null) {
+                AsyncImage(
+                    model = candidate.photoUri,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape),
+                    contentScale = ContentScale.Crop
+                )
+            } else {
+                Surface(
+                    modifier = Modifier.size(48.dp),
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {}
+            }
 
             Spacer(modifier = Modifier.width(16.dp))
 
