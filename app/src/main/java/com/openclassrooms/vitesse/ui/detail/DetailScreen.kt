@@ -1,5 +1,6 @@
 package com.openclassrooms.vitesse.ui.detail
 
+import android.R.attr.text
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -51,6 +52,8 @@ import java.text.DateFormat
 import java.util.Calendar
 import java.util.Locale
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.openclassrooms.vitesse.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,19 +96,19 @@ fun DetailScreen(
         if (showDeleteDialog) {
             AlertDialog(
                 onDismissRequest = { showDeleteDialog = false },
-                title = { Text("Supprimer ce candidat ?") },
-                text = { Text("Cette action est irréversible.") },
+                title = { Text(stringResource(R.string.detail_delete_title)) },
+                text = { Text(stringResource(R.string.detail_delete_message)) },
                 confirmButton = {
                     TextButton(onClick = {
                         showDeleteDialog = false
                         viewModel.deletedCandidate()
                     }) {
-                        Text("Confirmer")
+                        Text(stringResource(R.string.detail_confirm))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showDeleteDialog = false }) {
-                        Text("Annuler")
+                        Text(stringResource(R.string.common_cancel))
                     }
                 }
             )
@@ -117,22 +120,22 @@ fun DetailScreen(
                     title = { Text("${candidate.firstName} ${candidate.lastName}") },
                     navigationIcon = {
                         IconButton(onClick = onNavigateBack) {
-                            Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+                            Icon(Icons.Default.ArrowBack, stringResource(R.string.common_back))
                         }
                     },
 
                     actions = {
                         IconButton(onClick = { onEditClick(candidate.id)} ) {
-                            Icon(Icons.Default.Edit, contentDescription = "Modifier")
+                            Icon(Icons.Default.Edit, stringResource(R.string.detail_edit))
                         }
                         IconButton(onClick = { viewModel.toggleFavorite() }) {
                             Icon(
                                 imageVector = if (candidate.isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                                contentDescription = "Favori"
+                                contentDescription = stringResource(R.string.detail_favorite)
                             )
                         }
                         IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(Icons.Default.Delete, contentDescription = "Supprimer")
+                            Icon(Icons.Default.Delete, stringResource(R.string.detail_delete))
                         }
                     }
                 )
@@ -149,7 +152,7 @@ fun DetailScreen(
                 if (candidate.photoUri != null) {
                     AsyncImage(
                         model = candidate.photoUri,
-                        contentDescription = "Photo du candidat",
+                        contentDescription = stringResource(R.string.add_edit_photo_description),
                         modifier = Modifier
                             .padding(16.dp)
                             .size(120.dp)
@@ -159,7 +162,7 @@ fun DetailScreen(
                 } else {
                     Icon(
                         Icons.Default.Person,
-                        contentDescription = "Pas de photo",
+                        contentDescription = stringResource(R.string.detail_no_photo),
                         modifier = Modifier
                             .padding(16.dp)
                             .size(120.dp)
@@ -180,14 +183,14 @@ fun DetailScreen(
                                 Intent(Intent.ACTION_DIAL, Uri.parse("tel:${candidate.phone}"))
                             context.startActivity(intent)
                         }) {
-                            Icon(Icons.Default.Call, contentDescription = "Appeler")
+                            Icon(Icons.Default.Call, contentDescription = stringResource(R.string.detail_call))
                         }
 
                         IconButton(onClick = {
                             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${candidate.phone}"))
                             context.startActivity(intent)
                         }) {
-                            Icon(Icons.Default.Sms, contentDescription = "Envoyer un SMS")
+                            Icon(Icons.Default.Sms, contentDescription = stringResource(R.string.detail_sms))
                         }
                     }
 
@@ -196,34 +199,35 @@ fun DetailScreen(
                             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${candidate.email}"))
                             context.startActivity(intent)
                         }) {
-                            Icon(Icons.Default.Email, contentDescription = "Envoyer un email")
+                            Icon(Icons.Default.Email, contentDescription = stringResource(R.string.detail_email))
                         }
                     }
                 }
 
                 // Section "À propos"
-                Text(text = "À propos", style = MaterialTheme.typography.titleLarge)
-                Text(text = "Date de naissance : ${formatDate(candidate.dateOfBirth)}")
+                Text(text = stringResource(R.string.detail_about), style = MaterialTheme.typography.titleLarge)
+                Text(text = stringResource(R.string.detail_date_of_birth, formatDate(candidate.dateOfBirth)))
                 calculateAge(candidate.dateOfBirth)?.let { age ->
-                    Text(text = "$age ans")
+                    Text(text = stringResource(R.string.detail_age, age))
                 }
                 if (isBirthdayToday(candidate.dateOfBirth)) {
-                    Text(text = "C'est son anniversaire aujourd'hui !")
+                    Text(text = stringResource(R.string.detail_birthday_today))
                 }
 
                 // Section "Prétentions salariales"
-                Text(text = "Prétentions salariales", style = MaterialTheme.typography.titleLarge)
-                Text(text = candidate.salaryExpectation?.let { "$it €" } ?: "Non renseigné")
+                Text(text = stringResource(R.string.detail_salary_title), style = MaterialTheme.typography.titleLarge)
+                Text(text = candidate.salaryExpectation?.let {  stringResource(R.string.detail_salary_value, it) }
+                    ?: stringResource(R.string.detail_no_salary))
                 val gbpAmount = candidate.salaryExpectation?.let { salary ->
                     uiState.gbpRate?.let { rate -> salary * rate}
                 }
                 gbpAmount?.let {
-                    Text(text = "≈ %.2f £".format(it))
+                    Text(text = stringResource(R.string.detail_salary_gbp, it))
                 }
 
                 // Section "Notes"
-                Text(text = "Notes", style = MaterialTheme.typography.titleLarge)
-                Text(text = candidate.notes ?: "Aucune note")
+                Text(text = stringResource(R.string.detail_notes_title), style = MaterialTheme.typography.titleLarge)
+                Text(text = candidate.notes ?: stringResource(R.string.detail_no_notes))
             }
         }
     }

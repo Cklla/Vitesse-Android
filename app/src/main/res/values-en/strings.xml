@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vitesse</string>
+
+    <string name="home_search_title">Search a candidate</string>
+    <string name="home_tab_all">All</string>
+    <string name="home_tab_favorites">Favorites</string>
+    <string name="home_search_placeholder">Search...</string>
+    <string name="home_empty">No candidate</string>
+    <string name="home_add_candidate">Add a candidate</string>
+    <string name="home_open_search">Open search</string>
+    <string name="home_close_search">Close search</string>
+
+    <string name="common_back">Back</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_required_field">Required field</string>
+    <string name="common_invalid_email">Invalid email format</string>
+
+    <string name="add_edit_title_add">Add a candidate</string>
+    <string name="add_edit_title_edit">Edit candidate</string>
+    <string name="add_edit_photo_description">Candidate photo</string>
+    <string name="add_edit_add_photo">Add a photo</string>
+    <string name="add_edit_first_name">First name</string>
+    <string name="add_edit_last_name">Last name</string>
+    <string name="add_edit_phone">Phone</string>
+    <string name="add_edit_date_of_birth">Date of birth</string>
+    <string name="add_edit_choose_date">Choose a date</string>
+    <string name="add_edit_email">Email</string>
+    <string name="add_edit_salary">Salary expectation (€)</string>
+    <string name="add_edit_notes">Notes</string>
+    <string name="add_edit_save">Save</string>
+
+    <string name="detail_delete_title">Delete this candidate?</string>
+    <string name="detail_delete_message">This action cannot be undone.</string>
+    <string name="detail_confirm">Confirm</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_favorite">Favorite</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_no_photo">No photo</string>
+    <string name="detail_call">Call</string>
+    <string name="detail_sms">Send an SMS</string>
+    <string name="detail_email">Send an email</string>
+    <string name="detail_about">About</string>
+    <string name="detail_salary_title">Salary expectation</string>
+    <string name="detail_no_salary">Not provided</string>
+    <string name="detail_notes_title">Notes</string>
+    <string name="detail_no_notes">No notes</string>
+    <string name="detail_birthday_today">It\'s their birthday today!</string>
+
+    <string name="detail_date_of_birth">Date of birth: %s</string>
+    <string name="detail_age">%d years old</string>
+    <string name="detail_salary_value">€%d</string>
+    <string name="detail_salary_gbp">≈ £%.2f</string>
+</resources>

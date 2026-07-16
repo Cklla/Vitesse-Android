@@ -1,5 +1,6 @@
 package com.openclassrooms.vitesse.ui.home
 
+import com.openclassrooms.vitesse.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,7 +79,7 @@ fun HomeScreen(
             FloatingActionButton(onClick = onAddClick) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Ajouter un candidat"
+                    contentDescription = stringResource(R.string.home_add_candidate)
                 )
             }
         }
@@ -89,12 +91,12 @@ fun HomeScreen(
                 Tab(
                     selected = selectedTabIndex == 0,
                     onClick = { selectedTabIndex = 0 },
-                    text = { Text("Tous") }
+                    text = { Text(stringResource(R.string.home_tab_all)) }
                 )
                 Tab(
                     selected = selectedTabIndex == 1,
                     onClick = { selectedTabIndex = 1 },
-                    text = { Text("Favoris") }
+                    text = { Text(stringResource(R.string.home_tab_favorites)) }
                 )
             }
             // On choisit quoi afficher selon l'état
@@ -133,7 +135,7 @@ private fun HomeTopAppBar(
                 TextField(
                     value = searchQuery,
                     onValueChange = onSearchQueryChanged,
-                    placeholder = { Text("Rechercher...") },
+                    placeholder = { Text(stringResource(R.string.home_search_placeholder)) },
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -142,17 +144,17 @@ private fun HomeTopAppBar(
                     modifier = Modifier.fillMaxWidth()
                 )
             } else {
-                Text("Rechercher un candidat")
+                Text(stringResource(R.string.home_search_title))
             }
         },
         actions = {
             if (searchVisible) {
                 IconButton(onClick = onCloseSearch) {
-                    Icon(Icons.Default.Close, contentDescription = "Fermer la recherche")
+                    Icon(Icons.Default.Close, stringResource(R.string.home_close_search))
                 }
             } else {
                 IconButton(onClick = onSearchIconClick) {
-                    Icon(Icons.Default.Search, contentDescription = "Ouvrir la recherche")
+                    Icon(Icons.Default.Search, contentDescription = stringResource(R.string.home_open_search))
                 }
             }
         }
@@ -239,7 +241,7 @@ private fun EmptyState() {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Aucun candidat",
+            text = stringResource(R.string.home_empty),
             style = MaterialTheme.typography.bodyLarge
         )
     }

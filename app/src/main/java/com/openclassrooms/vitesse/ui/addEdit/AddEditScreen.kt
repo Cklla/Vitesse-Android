@@ -48,6 +48,8 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
+import com.openclassrooms.vitesse.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,10 +89,10 @@ fun AddEditScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (candidateId != null) "Modifier un candidat" else "Ajouter un candidat") },
+                title = { Text(if (candidateId != null) stringResource(R.string.add_edit_title_edit) else stringResource(R.string.add_edit_title_add)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 }
             )
@@ -120,7 +122,7 @@ fun AddEditScreen(
                     // Une photo a déjà été choisie : on l'affiche via Coil
                     AsyncImage(
                         model = uiState.photoUri,
-                        contentDescription = "Photo du candidat",
+                        contentDescription = stringResource(R.string.add_edit_photo_description),
                         modifier = Modifier.size(120.dp)
                     )
                 } else {
@@ -128,7 +130,7 @@ fun AddEditScreen(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(120.dp)) {
                         Icon(
                             imageVector = Icons.Default.AddAPhoto,
-                            contentDescription = "Ajouter une photo"
+                            contentDescription = stringResource(R.string.add_edit_add_photo)
                         )
                     }
                 }
@@ -137,11 +139,11 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.firstName,
                 onValueChange = { viewModel.onFirstNameChanged(it) },
-                label = { Text("Prénom") },
+                label = { Text(stringResource(R.string.add_edit_first_name)) },
                 isError = uiState.firstNameError,
                 supportingText = {
                     if (uiState.firstNameError) {
-                        Text("Champ obligatoire")
+                        Text(stringResource(R.string.common_required_field))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -150,11 +152,11 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.lastName,
                 onValueChange = { viewModel.onLastNameChanged(it) },
-                label = { Text("Nom") },
+                label = { Text(stringResource(R.string.add_edit_last_name)) },
                 isError = uiState.lastNameError,
                 supportingText = {
                     if (uiState.lastNameError) {
-                        Text("Champ obligatoire")
+                        Text(stringResource(R.string.common_required_field))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -163,7 +165,7 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.phone,
                 onValueChange = { viewModel.onPhoneChanged(it) },
-                label = { Text("Téléphone") },
+                label = { Text(stringResource(R.string.add_edit_phone)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -172,10 +174,10 @@ fun AddEditScreen(
                 value = formatDate(uiState.dateOfBirth),
                 onValueChange = {}, // Pas de saisie clavier : lecture seule
                 readOnly = true,
-                label = { Text("Date de naissance") },
+                label = { Text(stringResource(R.string.add_edit_date_of_birth)) },
                 trailingIcon = {
                     IconButton(onClick = { showDatePicker = true }) {
-                        Icon(Icons.Default.DateRange, contentDescription = "Choisir une date")
+                        Icon(Icons.Default.DateRange, contentDescription = stringResource(R.string.add_edit_choose_date))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -184,12 +186,12 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = { viewModel.onEmailChanged(it) },
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.add_edit_email)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 isError = uiState.emailError,
                 supportingText = {
                     if (uiState.emailError) {
-                        Text("Format d'email invalide")
+                        Text(stringResource(R.string.common_invalid_email))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -198,7 +200,7 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.salaryExpectation,
                 onValueChange = { viewModel.onSalaryExpectationChanged(it) },
-                label = { Text("Prétentions salariales (€)") },
+                label = { Text(stringResource(R.string.add_edit_salary)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -206,7 +208,7 @@ fun AddEditScreen(
             OutlinedTextField(
                 value = uiState.notes,
                 onValueChange = { viewModel.onNotesChanged(it) },
-                label = { Text("Notes") },
+                label = { Text(stringResource(R.string.add_edit_notes)) },
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -216,7 +218,7 @@ fun AddEditScreen(
                 onClick = { viewModel.saveCandidate() },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Sauvegarder")
+                Text(stringResource(R.string.add_edit_save))
             }
         }
     }
@@ -230,12 +232,12 @@ fun AddEditScreen(
                     viewModel.onDateOfBirthChanged(datePickerState.selectedDateMillis)
                     showDatePicker = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(R.string.common_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Annuler")
+                    Text(stringResource(R.string.common_cancel))
                 }
             }
         ) {
