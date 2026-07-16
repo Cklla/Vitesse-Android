@@ -34,6 +34,8 @@ android {
     }
     buildFeatures {
         compose = true
+        viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -77,6 +79,9 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+
+    // AppCompatActivity
+    implementation(libs.androidx.appcompat)
 
     // Coroutines
     implementation(libs.coroutines.android)

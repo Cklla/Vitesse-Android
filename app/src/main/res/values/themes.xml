@@ -2,4 +2,6 @@
 <resources>
 
     <style name="Theme.Vitesse" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Vitesse.About" parent="Theme.AppCompat.Light.NoActionBar" />
 </resources>

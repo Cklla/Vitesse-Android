@@ -26,6 +26,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".AboutActivity"
+            android:theme="@style/Theme.Vitesse.About"
+            android:exported="false"
+            android:label="@string/about_title" />
     </application>
 
 </manifest>

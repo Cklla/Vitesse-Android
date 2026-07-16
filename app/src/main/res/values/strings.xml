@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Vitesse</string>
 
+    <string name="about_version">Version %s</string>
+    <string name="about_title">À propos</string>
+
     <string name="home_search_title">Rechercher un candidat</string>
     <string name="home_tab_all">Tous</string>
     <string name="home_tab_favorites">Favoris</string>

@@ -1,5 +1,6 @@
 package com.openclassrooms.vitesse.ui.home
 
+import android.content.Intent
 import com.openclassrooms.vitesse.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +51,10 @@ import com.openclassrooms.vitesse.domain.model.Candidate
 import coil.compose.AsyncImage
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import com.openclassrooms.vitesse.AboutActivity
 
 // Point d'entrée de l'écran (reçoit les actions de navigation en paramètre)
 @Composable
@@ -66,6 +70,8 @@ fun HomeScreen(
     var searchVisible by remember { mutableStateOf(false) }
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
+    val context = LocalContext.current
+
     Scaffold(
         topBar = {
             HomeTopAppBar(
@@ -76,6 +82,9 @@ fun HomeScreen(
                 onCloseSearch = {
                     searchVisible = false
                     viewModel.onSearchQueryChanged("")
+                },
+                onAboutClick = {
+                    context.startActivity(Intent(context, AboutActivity::class.java))
                 }
             )
         },
@@ -130,7 +139,8 @@ private fun HomeTopAppBar(
     searchQuery: String,
     onSearchIconClick: () -> Unit,
     onSearchQueryChanged: (String) -> Unit,
-    onCloseSearch: () -> Unit
+    onCloseSearch: () -> Unit,
+    onAboutClick: () -> Unit
 ) {
     TopAppBar(
         title = {
@@ -160,6 +170,12 @@ private fun HomeTopAppBar(
                 IconButton(onClick = onSearchIconClick) {
                     Icon(Icons.Default.Search, contentDescription = stringResource(R.string.home_open_search))
                 }
+            }
+            IconButton(onClick = onAboutClick) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = stringResource(R.string.about_title)
+                )
             }
         }
     )
