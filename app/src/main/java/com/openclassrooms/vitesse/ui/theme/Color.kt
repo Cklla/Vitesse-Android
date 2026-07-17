@@ -11,3 +11,7 @@ val Blanc = Color(0xFFFFFFFF)            // On Primary / On Secondary
 // Couleurs neutres pour le fond et les surfaces
 val FondClair = Color(0xFFFFFBFE)        // Background / Surface
 val TexteFonce = Color(0xFF1C1B1F)       // On Background / On Surface
+
+// Couleurs des encadrés de l'écran de détail (fond rose pâle + liseré gris)
+val RoseClair = Color(0xFFFEF7FF)
+val GrisLisere = Color(0xFFE0E0E0)

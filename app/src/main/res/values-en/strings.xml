@@ -51,10 +51,9 @@
     <string name="detail_no_salary">Not provided</string>
     <string name="detail_notes_title">Notes</string>
     <string name="detail_no_notes">No notes</string>
-    <string name="detail_birthday_today">It\'s their birthday today!</string>
+    <string name="detail_birthday_today">Birthday</string>
 
-    <string name="detail_date_of_birth">Date of birth: %s</string>
-    <string name="detail_age">%d years old</string>
+    <string name="detail_dob_age">%1$s (%2$d years old)</string>
     <string name="detail_salary_value">€%d</string>
-    <string name="detail_salary_gbp">≈ £%.2f</string>
+    <string name="detail_salary_gbp">that\'s £%.2f</string>
 </resources>

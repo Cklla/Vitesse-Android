@@ -52,12 +52,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import java.text.DateFormat
 import java.util.Calendar
 import java.util.Locale
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.openclassrooms.vitesse.R
+import com.openclassrooms.vitesse.ui.theme.RoseClair
+import com.openclassrooms.vitesse.ui.theme.GrisLisere
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -232,10 +233,14 @@ fun DetailScreen(
                 ) {
                     // Section "À propos"
                     DetailSectionCard(title = stringResource(R.string.detail_about)) {
-                        Text(text = stringResource(R.string.detail_date_of_birth, formatDate(candidate.dateOfBirth)))
-                        calculateAge(candidate.dateOfBirth)?.let { age ->
-                            Text(text = stringResource(R.string.detail_age, age))
-                        }
+                        val age = calculateAge(candidate.dateOfBirth)
+                        Text(
+                            text = if (age != null) {
+                                stringResource(R.string.detail_dob_age, formatDate(candidate.dateOfBirth), age)
+                            } else {
+                                formatDate(candidate.dateOfBirth)
+                            }
+                        )
                         if (isBirthdayToday(candidate.dateOfBirth)) {
                             Text(text = stringResource(R.string.detail_birthday_today))
                         }
@@ -274,7 +279,9 @@ private fun DetailSectionCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        colors = CardDefaults.cardColors(containerColor = RoseClair),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, GrisLisere)
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -345,6 +352,6 @@ private fun isBirthdayToday(dateOfBirthMillis: Long?): Boolean {
 
 private fun formatDate(millis: Long?): String {
     if (millis == null) return ""
-    val formater = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
+    val formater = java.text.SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     return formater.format(millis)
 }

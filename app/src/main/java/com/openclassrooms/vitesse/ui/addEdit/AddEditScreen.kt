@@ -59,7 +59,6 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.text.font.FontWeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -120,8 +119,7 @@ fun AddEditScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (candidateId != null) stringResource(R.string.add_edit_title_edit) else stringResource(R.string.add_edit_title_add),
-                        fontWeight = FontWeight.Normal
+                        text = if (candidateId != null) stringResource(R.string.add_edit_title_edit) else stringResource(R.string.add_edit_title_add)
                     )
                 },
                 navigationIcon = {
