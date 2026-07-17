@@ -35,8 +35,8 @@
     <string name="add_edit_save">Sauvegarder</string>
     <string name="add_edit_delete_photo">Supprimer la photo</string>
 
-    <string name="detail_delete_title">Supprimer ce candidat ?</string>
-    <string name="detail_delete_message">Cette action est irréversible.</string>
+    <string name="detail_delete_title">Suppression</string>
+    <string name="detail_delete_message">Êtes-vous sûr de vouloir supprimer ce candidat ? Cette action est irréversible</string>
     <string name="detail_confirm">Confirmer</string>
     <string name="detail_edit">Modifier</string>
     <string name="detail_favorite">Favori</string>

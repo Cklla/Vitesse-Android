@@ -36,8 +36,8 @@
     <string name="add_edit_save">Save</string>
     <string name="add_edit_delete_photo">Delete photo</string>
 
-    <string name="detail_delete_title">Delete this candidate?</string>
-    <string name="detail_delete_message">This action cannot be undone.</string>
+    <string name="detail_delete_title">Deletion</string>
+    <string name="detail_delete_message">Are you sure you want to delete this candidate? This action cannot be undone</string>
     <string name="detail_confirm">Confirm</string>
     <string name="detail_edit">Edit</string>
     <string name="detail_favorite">Favorite</string>
