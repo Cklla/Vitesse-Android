@@ -58,6 +58,8 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.text.font.FontWeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -116,7 +118,12 @@ fun AddEditScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (candidateId != null) stringResource(R.string.add_edit_title_edit) else stringResource(R.string.add_edit_title_add)) },
+                title = {
+                    Text(
+                        text = if (candidateId != null) stringResource(R.string.add_edit_title_edit) else stringResource(R.string.add_edit_title_add),
+                        fontWeight = FontWeight.Normal
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.common_back))
@@ -130,7 +137,8 @@ fun AddEditScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(16.dp)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Surface(
@@ -312,7 +320,6 @@ fun AddEditScreen(
                         .fillMaxWidth()
                 )
             }
-            Spacer(modifier = Modifier.height(16.dp))
 
             Button(
                 onClick = { viewModel.saveCandidate() },
