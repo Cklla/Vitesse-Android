@@ -6,14 +6,15 @@ import androidx.compose.runtime.Composable
 
 // Le schéma de couleurs de l'application (mode clair uniquement)
 private val VitesseColorScheme = lightColorScheme(
-    primary = RoseSaumon,
+    primary = Violet,
     onPrimary = Blanc,
-    secondary = JauneOr,
+    primaryContainer = VioletClair,
+    secondary = GrisViolet,
     onSecondary = Blanc,
-    background = GrisClair,
-    onBackground = GrisFonce,
-    surface = Blanc,
-    onSurface = GrisFonce
+    background = FondClair,
+    onBackground = TexteFonce,
+    surface = FondClair,
+    onSurface = TexteFonce
 )
 
 // La fonction qui enveloppe toute l'UI de l'application avec notre thème

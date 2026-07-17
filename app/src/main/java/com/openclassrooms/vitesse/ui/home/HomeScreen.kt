@@ -55,8 +55,10 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.openclassrooms.vitesse.AboutActivity
+import androidx.compose.ui.graphics.Color
 
 // Point d'entrée de l'écran (reçoit les actions de navigation en paramètre)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onCandidateClick: (Long) -> Unit,
@@ -67,26 +69,31 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     // État local à l'écran uniquement
-    var searchVisible by remember { mutableStateOf(false) }
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
     val context = LocalContext.current
 
     Scaffold(
         topBar = {
-            HomeTopAppBar(
-                searchVisible = searchVisible,
-                searchQuery = uiState.searchQuery,
-                onSearchIconClick = { searchVisible = true },
-                onSearchQueryChanged = { viewModel.onSearchQueryChanged(it) },
-                onCloseSearch = {
-                    searchVisible = false
-                    viewModel.onSearchQueryChanged("")
-                },
-                onAboutClick = {
-                    context.startActivity(Intent(context, AboutActivity::class.java))
-                }
-            )
+            Column {
+                TopAppBar(
+                    title = {},
+                    actions = {
+                        IconButton(onClick = {
+                            context.startActivity(Intent(context, AboutActivity::class.java))
+                        }) {
+                            Icon(
+                                imageVector = Icons.Default.Info,
+                                contentDescription = stringResource(R.string.about_title)
+                            )
+                        }
+                    }
+                )
+                CandidateSearchBar(
+                    searchQuery = uiState.searchQuery,
+                    onSearchQueryChanged = { viewModel.onSearchQueryChanged(it) }
+                )
+            }
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddClick) {
@@ -131,53 +138,30 @@ fun HomeScreen(
     }
 }
 
-// Barre du haut : titre normal ou barre de recherche selon searchVisible
-@OptIn(ExperimentalMaterial3Api::class)
+// Barre de recherche
 @Composable
-private fun HomeTopAppBar(
-    searchVisible: Boolean,
+private fun CandidateSearchBar(
     searchQuery: String,
-    onSearchIconClick: () -> Unit,
-    onSearchQueryChanged: (String) -> Unit,
-    onCloseSearch: () -> Unit,
-    onAboutClick: () -> Unit
+    onSearchQueryChanged: (String) -> Unit
 ) {
-    TopAppBar(
-        title = {
-            if (searchVisible) {
-                // Champ de saisie qui remplace le titre
-                TextField(
-                    value = searchQuery,
-                    onValueChange = onSearchQueryChanged,
-                    placeholder = { Text(stringResource(R.string.home_search_placeholder)) },
-                    singleLine = true,
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                        focusedContainerColor = MaterialTheme.colorScheme.surface
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            } else {
-                Text(stringResource(R.string.home_search_title))
-            }
+    TextField(
+        value = searchQuery,
+        onValueChange = onSearchQueryChanged,
+        placeholder = { Text(stringResource(R.string.home_search_placeholder)) },
+        trailingIcon = {
+            Icon(Icons.Default.Search, contentDescription = null)
         },
-        actions = {
-            if (searchVisible) {
-                IconButton(onClick = onCloseSearch) {
-                    Icon(Icons.Default.Close, stringResource(R.string.home_close_search))
-                }
-            } else {
-                IconButton(onClick = onSearchIconClick) {
-                    Icon(Icons.Default.Search, contentDescription = stringResource(R.string.home_open_search))
-                }
-            }
-            IconButton(onClick = onAboutClick) {
-                Icon(
-                    imageVector = Icons.Default.Info,
-                    contentDescription = stringResource(R.string.about_title)
-                )
-            }
-        }
+        singleLine = true,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = TextFieldDefaults.colors(
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            unfocusedIndicatorColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     )
 }
 

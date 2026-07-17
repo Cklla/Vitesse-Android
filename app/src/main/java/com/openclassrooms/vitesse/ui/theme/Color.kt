@@ -3,11 +3,11 @@ package com.openclassrooms.vitesse.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // Couleurs principales de l'application
-val RoseSaumon = Color(0xFFDF9780)       // Primary
-val BleuGris = Color(0xFF749FB8)         // Primary Variant
-val JauneOr = Color(0xFFE8B952)          // Secondary
+val Violet = Color(0xFF6750A4)           // Primary
+val VioletClair = Color(0xFFEADDFF)      // Primary Container (fond de la zone photo, etc.)
+val GrisViolet = Color(0xFF625B71)       // Secondary
 val Blanc = Color(0xFFFFFFFF)            // On Primary / On Secondary
 
 // Couleurs neutres pour le fond et les surfaces
-val GrisClair = Color(0xFFF5F5F5)        // Background clair
-val GrisFonce = Color(0xFF1C1C1C)        // Background sombre (dark mode)
+val FondClair = Color(0xFFFFFBFE)        // Background / Surface
+val TexteFonce = Color(0xFF1C1B1F)       // On Background / On Surface

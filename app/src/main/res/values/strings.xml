@@ -7,7 +7,7 @@
     <string name="home_search_title">Rechercher un candidat</string>
     <string name="home_tab_all">Tous</string>
     <string name="home_tab_favorites">Favoris</string>
-    <string name="home_search_placeholder">Rechercher...</string>
+    <string name="home_search_placeholder">Rechercher un candidat</string>
     <string name="home_empty">Aucun candidat</string>
     <string name="home_add_candidate">Ajouter un candidat</string>
     <string name="home_open_search">Ouvrir la recherche</string>
@@ -28,6 +28,7 @@
     <string name="add_edit_phone">Téléphone</string>
     <string name="add_edit_date_of_birth">Date de naissance</string>
     <string name="add_edit_choose_date">Choisir une date</string>
+    <string name="add_edit_date_placeholder">Entrer une date</string>
     <string name="add_edit_email">Email</string>
     <string name="add_edit_salary">Prétentions salariales (€)</string>
     <string name="add_edit_notes">Notes</string>
