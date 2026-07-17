@@ -1,19 +1,22 @@
 package com.openclassrooms.vitesse.ui.detail
 
-import android.R.attr.text
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -32,14 +35,15 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -123,16 +127,17 @@ fun DetailScreen(
                             Icon(Icons.Default.ArrowBack, stringResource(R.string.common_back))
                         }
                     },
-
                     actions = {
-                        IconButton(onClick = { onEditClick(candidate.id)} ) {
-                            Icon(Icons.Default.Edit, stringResource(R.string.detail_edit))
-                        }
+                        // Favori en premier (étoile)
                         IconButton(onClick = { viewModel.toggleFavorite() }) {
                             Icon(
                                 imageVector = if (candidate.isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
                                 contentDescription = stringResource(R.string.detail_favorite)
                             )
+                        }
+                        // Puis modifier (crayon)
+                        IconButton(onClick = { onEditClick(candidate.id) }) {
+                            Icon(Icons.Default.Edit, stringResource(R.string.detail_edit))
                         }
                         IconButton(onClick = { showDeleteDialog = true }) {
                             Icon(Icons.Default.Delete, stringResource(R.string.detail_delete))
@@ -145,91 +150,169 @@ fun DetailScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .verticalScroll(rememberScrollState())
             ) {
-                // Photo du candidat
+                // Photo (ou placeholder) en pleine largeur
                 if (candidate.photoUri != null) {
                     AsyncImage(
                         model = candidate.photoUri,
                         contentDescription = stringResource(R.string.add_edit_photo_description),
                         modifier = Modifier
-                            .padding(16.dp)
-                            .size(120.dp)
-                            .clip(CircleShape),
+                            .fillMaxWidth()
+                            .aspectRatio(16f / 9f)
+                            .clip(RoundedCornerShape(12.dp)),
                         contentScale = ContentScale.Crop
                     )
                 } else {
-                    Icon(
-                        Icons.Default.Person,
-                        contentDescription = stringResource(R.string.detail_no_photo),
+                    Surface(
                         modifier = Modifier
-                            .padding(16.dp)
-                            .size(120.dp)
-                    )
+                            .fillMaxWidth()
+                            .aspectRatio(16f / 9f)
+                            .clip(RoundedCornerShape(12.dp)),
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Outlined.Image,
+                                contentDescription = stringResource(R.string.detail_no_photo),
+                                modifier = Modifier.size(64.dp)
+                            )
+                        }
+                    }
                 }
 
                 val context = LocalContext.current
 
+                // Boutons d'action ronds : Appel / SMS / E-mail
                 Row(
-                    horizontalArrangement = Arrangement.SpaceEvenly,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 16.dp)
+                        .padding(horizontal = 16.dp, vertical = 16.dp)
                 ) {
-                    if (candidate.phone  != null ) {
-                        IconButton(onClick = {
-                            val intent =
-                                Intent(Intent.ACTION_DIAL, Uri.parse("tel:${candidate.phone}"))
-                            context.startActivity(intent)
-                        }) {
-                            Icon(Icons.Default.Call, contentDescription = stringResource(R.string.detail_call))
-                        }
-
-                        IconButton(onClick = {
-                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${candidate.phone}"))
-                            context.startActivity(intent)
-                        }) {
-                            Icon(Icons.Default.Sms, contentDescription = stringResource(R.string.detail_sms))
-                        }
+                    if (candidate.phone != null) {
+                        DetailActionButton(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.Call,
+                            label = stringResource(R.string.detail_call),
+                            onClick = {
+                                val intent =
+                                    Intent(Intent.ACTION_DIAL, Uri.parse("tel:${candidate.phone}"))
+                                context.startActivity(intent)
+                            }
+                        )
+                        DetailActionButton(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.Sms,
+                            label = stringResource(R.string.detail_sms),
+                            onClick = {
+                                val intent =
+                                    Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${candidate.phone}"))
+                                context.startActivity(intent)
+                            }
+                        )
                     }
 
                     if (candidate.email != null) {
-                        IconButton(onClick = {
-                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${candidate.email}"))
-                            context.startActivity(intent)
-                        }) {
-                            Icon(Icons.Default.Email, contentDescription = stringResource(R.string.detail_email))
-                        }
+                        DetailActionButton(
+                            modifier = Modifier.weight(1f),
+                            icon = Icons.Default.Email,
+                            label = stringResource(R.string.detail_email),
+                            onClick = {
+                                val intent =
+                                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${candidate.email}"))
+                                context.startActivity(intent)
+                            }
+                        )
                     }
                 }
 
-                // Section "À propos"
-                Text(text = stringResource(R.string.detail_about), style = MaterialTheme.typography.titleLarge)
-                Text(text = stringResource(R.string.detail_date_of_birth, formatDate(candidate.dateOfBirth)))
-                calculateAge(candidate.dateOfBirth)?.let { age ->
-                    Text(text = stringResource(R.string.detail_age, age))
-                }
-                if (isBirthdayToday(candidate.dateOfBirth)) {
-                    Text(text = stringResource(R.string.detail_birthday_today))
-                }
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Section "À propos"
+                    DetailSectionCard(title = stringResource(R.string.detail_about)) {
+                        Text(text = stringResource(R.string.detail_date_of_birth, formatDate(candidate.dateOfBirth)))
+                        calculateAge(candidate.dateOfBirth)?.let { age ->
+                            Text(text = stringResource(R.string.detail_age, age))
+                        }
+                        if (isBirthdayToday(candidate.dateOfBirth)) {
+                            Text(text = stringResource(R.string.detail_birthday_today))
+                        }
+                    }
 
-                // Section "Prétentions salariales"
-                Text(text = stringResource(R.string.detail_salary_title), style = MaterialTheme.typography.titleLarge)
-                Text(text = candidate.salaryExpectation?.let {  stringResource(R.string.detail_salary_value, it) }
-                    ?: stringResource(R.string.detail_no_salary))
-                val gbpAmount = candidate.salaryExpectation?.let { salary ->
-                    uiState.gbpRate?.let { rate -> salary * rate}
-                }
-                gbpAmount?.let {
-                    Text(text = stringResource(R.string.detail_salary_gbp, it))
-                }
+                    // Section "Prétentions salariales"
+                    DetailSectionCard(title = stringResource(R.string.detail_salary_title)) {
+                        Text(
+                            text = candidate.salaryExpectation?.let { stringResource(R.string.detail_salary_value, it) }
+                                ?: stringResource(R.string.detail_no_salary)
+                        )
+                        val gbpAmount = candidate.salaryExpectation?.let { salary ->
+                            uiState.gbpRate?.let { rate -> salary * rate }
+                        }
+                        gbpAmount?.let {
+                            Text(text = stringResource(R.string.detail_salary_gbp, it))
+                        }
+                    }
 
-                // Section "Notes"
-                Text(text = stringResource(R.string.detail_notes_title), style = MaterialTheme.typography.titleLarge)
-                Text(text = candidate.notes ?: stringResource(R.string.detail_no_notes))
+                    // Section "Notes"
+                    DetailSectionCard(title = stringResource(R.string.detail_notes_title)) {
+                        Text(text = candidate.notes ?: stringResource(R.string.detail_no_notes))
+                    }
+                }
             }
         }
+    }
+}
+
+// Encadré réutilisable pour une section du détail (titre + contenu)
+@Composable
+private fun DetailSectionCard(
+    title: String,
+    content: @Composable () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            content()
+        }
+    }
+}
+
+// Bouton d'action rond (Appel / SMS / E-mail) avec son libellé en dessous
+@Composable
+private fun DetailActionButton(
+    modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Surface(
+            modifier = Modifier.size(48.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        ) {
+            IconButton(onClick = onClick) {
+                Icon(imageVector = icon, contentDescription = label)
+            }
+        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
     }
 }
 

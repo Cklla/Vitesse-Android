@@ -102,7 +102,7 @@ fun AddEditScreen(
         }
     }
 
-    // État du sélecteur de date, en mode "saisie au clavier" comme sur la maquette
+    // État du sélecteur de date
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = uiState.dateOfBirth,
         initialDisplayMode = DisplayMode.Input
@@ -265,10 +265,7 @@ fun AddEditScreen(
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
-                    // Composant natif Material 3 : reproduit exactement l'agencement de la maquette
-                    // (titre, "Entrer une date" ou date choisie, icône bascule calendrier, champ jj/mm/aaaa)
-                    // On personnalise le "headline" car le texte par défaut de la librairie ("Date saisie")
-                    // ne correspond pas au texte de la maquette ("Entrer une date")
+                    // Composant natif Material 3
                     DatePicker(
                         state = datePickerState,
                         showModeToggle = true,
