@@ -66,7 +66,7 @@ com.openclassrooms.vitesse/
 ## Installation
 
 ```bash
-git clone <url-du-repo>
+git clone https://github.com/Cklla/Vitesse-Android
 ```
 
 Ouvrir le projet dans Android Studio, laisser Gradle synchroniser les dépendances, puis lancer l'application sur un émulateur ou un appareil physique (`Run ▶`).
