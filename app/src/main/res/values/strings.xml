@@ -3,6 +3,7 @@
 
     <string name="about_version">Version %s</string>
     <string name="about_title">À propos</string>
+    <string name="about_mission">Mission du P8 du parcours DA Android</string>
 
     <string name="home_tab_all">Tous</string>
     <string name="home_tab_favorites">Favoris</string>

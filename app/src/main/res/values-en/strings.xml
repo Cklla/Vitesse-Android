@@ -4,6 +4,7 @@
 
     <string name="about_version">Version %s</string>
     <string name="about_title">About</string>
+    <string name="about_mission">P8 Mission of the Android DA track</string>
 
     <string name="home_tab_all">All</string>
     <string name="home_tab_favorites">Favorites</string>

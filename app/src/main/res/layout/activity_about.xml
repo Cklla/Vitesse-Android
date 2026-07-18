@@ -29,7 +29,7 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
-    <!-- Numéro de version, texte réel injecté depuis le Kotlin -->
+    <!-- Numéro de version -->
     <TextView
         android:id="@+id/tvVersion"
         android:layout_width="wrap_content"
@@ -37,5 +37,15 @@
         android:layout_marginTop="8dp"
         android:textSize="14sp"
         tools:text="Version 1.0" />
+
+    <!-- Mission -->
+    <TextView
+        android:id="@+id/tvMission"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/about_mission"
+        android:textSize="14sp"
+        android:gravity="center" />
 
 </LinearLayout>
