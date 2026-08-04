@@ -1,7 +1,6 @@
 package com.openclassrooms.vitesse
 
 import android.os.Bundle
-import android.provider.Settings.Global.getString
 import androidx.appcompat.app.AppCompatActivity
 import com.openclassrooms.vitesse.databinding.ActivityAboutBinding
 
