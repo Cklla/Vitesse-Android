@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs -I{} sh -c 'echo ==={}===; cat {}')",
+      "Bash(./gradlew compileDebugKotlin -q)",
+      "Read(//tmp/m3aar/res/values-fr/**)",
+      "Read(//tmp/m3aar/classes_src/**)",
+      "Bash(javap -p androidx/compose/material3/DatePickerKt.class)",
+      "Bash(./gradlew :app:compileDebugKotlin -q)",
+      "Bash(grep -v \"^\\\\s*// *[A-ZÀ-ÿ].*[.:]$\")",
+      "Bash(./gradlew compileDebugKotlin --rerun-tasks)",
+      "Bash(git fetch *)"
+    ]
+  }
+}

@@ -17,6 +17,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import io.mockk.slot
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 class DetailViewModelTest {
 
@@ -32,6 +33,7 @@ class DetailViewModelTest {
         viewModel = DetailViewModel(repository)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun loadCandidate_remplit_le_state_avec_le_candidat() = runTest {
         // GIVEN : un candidat existant en base
@@ -52,6 +54,7 @@ class DetailViewModelTest {
         assertFalse(state.isLoading)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun toggleFavorite_inverse_le_statut_favori() = runTest {
         // GIVEN : un candidat chargé, non favori
@@ -71,6 +74,7 @@ class DetailViewModelTest {
         assertTrue(candidateSauvegarde.captured.isFavorite)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun deletedCandidate_supprime_et_met_isDeleted_a_true() = runTest {
         // GIVEN : un candidat chargé
@@ -92,6 +96,7 @@ class DetailViewModelTest {
         assertTrue(viewModel.uiState.value.isDeleted)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun loadGbpRate_met_a_jour_le_taux_dans_le_state() = runTest {
         // GIVEN : le repository renvoie un taux de conversion
