@@ -77,7 +77,7 @@ Ouvrir le projet dans Android Studio, laisser Gradle synchroniser les dépendanc
 ./gradlew test
 ```
 
-19 tests unitaires couvrant les ViewModels et le Repository.
+18 tests unitaires couvrant les ViewModels et le Repository.
 
 ## Stratégie Git
 
